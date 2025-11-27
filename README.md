@@ -1,4 +1,4 @@
-# MoreApp Backend (Express + Sequelize + PostgreSQL)
+# Node Backend (Express + Sequelize + PostgreSQL)
 
 An example / starter backend built with Express and Sequelize (Postgres). This repo demonstrates a real-world layout and the key tools you need to build an API: models, migrations, seeders, auth, tests, and common middleware.
 
