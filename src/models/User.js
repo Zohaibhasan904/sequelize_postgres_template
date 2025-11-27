@@ -2,13 +2,13 @@ const { DataTypes } = require('sequelize');
 const { sequelize } = require('../config/db');
 const bcrypt = require('bcryptjs');
 
-const User = sequelize.define('User', {
+const User = sequelize.define('users', {
   id: {
     type: DataTypes.INTEGER,
     primaryKey: true,
     autoIncrement: true
   },
-  first_name: {
+  name: {
     type: DataTypes.STRING(50),
     allowNull: false,
     validate: {
@@ -16,7 +16,7 @@ const User = sequelize.define('User', {
       len: { args: [2, 50], msg: 'First name must be between 2 and 50 characters' }
     }
   },
-  last_name: {
+  user_name: {
     type: DataTypes.STRING(50),
     allowNull: false,
     validate: {
@@ -78,8 +78,8 @@ const User = sequelize.define('User', {
   },
 
   role: {
-    type: DataTypes.ENUM('admin', 'customer', 'member'),
-    defaultValue: 'customer',
+    type: DataTypes.ENUM('admin', 'customer', 'member','user'),
+    defaultValue: 'user',
     allowNull: false
   },
 

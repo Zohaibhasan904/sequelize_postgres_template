@@ -1,26 +1,31 @@
 'use strict';
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 
-/** @type {import('sequelize-cli').Seeder} */
 module.exports = {
-  async up (queryInterface) {
-    const salt = await bcrypt.genSalt(10);
+  async up(queryInterface) {
+    const salt = await bcrypt.genSalt(12);
     const hash = await bcrypt.hash('password123', salt);
 
     await queryInterface.bulkInsert('users', [
       {
-        id: require('uuid').v4(),
-        name: 'Admin User',
+        name: 'Admin',
+        user_name: 'User',
         email: 'admin@example.com',
-        password_hash: hash,
-        role: 'admin',
-        created_at: new Date(),
-        updated_at: new Date()
+        password: hash,
+        phone: '1234567890',
+        gender: 'male',
+        city: 'Unknown',
+        country: 'Unknown',
+        role: 'user',
+        is_active: true,
+        email_verified: true,
+        createdAt: new Date(),
+        updatedAt: new Date()
       }
-    ], {});
+    ]);
   },
 
-  async down (queryInterface) {
-    await queryInterface.bulkDelete('users', { email: 'admin@example.com' }, {});
+  async down(queryInterface) {
+    await queryInterface.bulkDelete('users', { email: 'admin@example.com' });
   }
 };

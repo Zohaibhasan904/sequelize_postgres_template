@@ -12,6 +12,7 @@ const errorHandler = require("./middleware/errorHandler");
 const notFoundHandler = require("./middleware/notFoundHandler");
 
 // Import routes
+const authRoutes = require('./routes/authRoutes')
 
 const app = express();
 
@@ -56,6 +57,7 @@ app.get("/health", (req, res) => {
 });
 
 // API routes
+app.use('/api/v1/auth', authRoutes)
 
 // 404 handler
 app.use(notFoundHandler);
